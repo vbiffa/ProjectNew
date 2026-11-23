@@ -4,7 +4,6 @@ using UnityEngine;
 
 public class LootGenerator : MonoBehaviour
 {
-    // Start is called before the first frame update
     [SerializeField] GameObject[] lootPrefs;
 
     public void GenerateLoot(Transform[] lootPos)
@@ -22,6 +21,4 @@ public class LootGenerator : MonoBehaviour
             }                
         }
     }
-    
-
 }

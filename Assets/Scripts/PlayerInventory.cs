@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
 public class PlayerInventory : MonoBehaviour
 {
     [SerializeField] Transform rightHand;
@@ -9,13 +8,10 @@ public class PlayerInventory : MonoBehaviour
     GameObject holding;
     GameObject holdingCurrently;
     Rigidbody rb;
-    // Start is called before the first frame update
     void Start()
     {
         rb = GetComponent<Rigidbody>();
     }
-
-    // Update is called once per frame
     void Update()
     {
         if(holdingCurrently != null)
@@ -30,7 +26,6 @@ public class PlayerInventory : MonoBehaviour
         {
             autoCollect = !autoCollect;
         }
-        
     }
     void PickInRH(GameObject item)
     {
@@ -45,7 +40,7 @@ public class PlayerInventory : MonoBehaviour
     }
     void DropItem()
     {
-        GameObject dropping = Instantiate(holdingCurrently, rightHand.position - new Vector3(0, 0.75f, 0), Quaternion.identity);;
+        GameObject dropping = Instantiate(holdingCurrently, rightHand.position - new Vector3(0, 0.55f, 0), Quaternion.identity);;
         dropping.GetComponent<BoxCollider>().enabled = false;
         dropping.GetComponent<Rigidbody>().useGravity = false;
         Destroy(holdingCurrently);

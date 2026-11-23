@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
     LootGenerator lootGenerator;
     [SerializeField] GameObject[] rooms;
     [SerializeField] GameObject player;
+    Seller seller;
     int roomSize = 10;
     Transform[] AllLootPos;
     
@@ -33,7 +34,6 @@ public class GameManager : MonoBehaviour
             currentPos -= moveX * mapSize;
         }
     }
-
     // Update is called once per frame
     void Update()
     {
