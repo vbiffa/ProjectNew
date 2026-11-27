@@ -5,6 +5,7 @@ using UnityEngine;
 public class Seller : MonoBehaviour
 {
     Rigidbody rb;
+    [SerializeField] UIcontroller uIcontroller;
     public float money = 0f;
     void Start()
     {
@@ -20,6 +21,7 @@ public class Seller : MonoBehaviour
         {
             Destroy(other.gameObject);
             money += 200;
+            uIcontroller.UpdateMoney(money);
         }
     }
 }

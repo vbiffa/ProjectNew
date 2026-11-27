@@ -652,6 +652,7 @@ GameObject:
   - component: {fileID: 1383585176268132190}
   - component: {fileID: 2446715076285879036}
   - component: {fileID: 4022169749099816628}
+  - component: {fileID: 2215526997112792574}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -832,3 +833,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rightHand: {fileID: 413846120372245127}
+--- !u!114 &2215526997112792574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8609834382504389665}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38dde5e888d5d6243a34da40d32305e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moneyUIPref: {fileID: 7567044756877592700, guid: 72158bbc0b125d4459830cf5f4d22096, type: 3}

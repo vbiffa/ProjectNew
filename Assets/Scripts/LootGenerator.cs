@@ -5,7 +5,6 @@ using UnityEngine;
 public class LootGenerator : MonoBehaviour
 {
     [SerializeField] GameObject[] lootPrefs;
-
     public void GenerateLoot(Transform[] lootPos)
     {
         foreach(Transform lootPosition in lootPos)
