@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Loot
   - Seller
+  - Room
   layers:
   - Default
   - TransparentFX
