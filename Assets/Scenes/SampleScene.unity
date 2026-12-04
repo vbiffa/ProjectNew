@@ -266,6 +266,9 @@ MonoBehaviour:
   - {fileID: 8596669050415370627, guid: 46e4a589f6c6b4e4696aa36cf39c23d6, type: 3}
   player: {fileID: 8609834382504389665, guid: db4d2bc22254ac54995b6ca593ae7883, type: 3}
   sellerPref: {fileID: 2954038739218085552, guid: d62d659d34753974884b851f1f058866, type: 3}
+  mapSizeX: 2
+  mapSizeZ: 2
+  level: 1
 --- !u!114 &832895981
 MonoBehaviour:
   m_ObjectHideFlags: 0

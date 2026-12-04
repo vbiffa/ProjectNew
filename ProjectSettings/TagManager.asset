@@ -7,6 +7,8 @@ TagManager:
   - Loot
   - Seller
   - Room
+  - NextLevelButton
+  - UI
   layers:
   - Default
   - TransparentFX

@@ -5,6 +5,12 @@ using UnityEngine;
 public class LootGenerator : MonoBehaviour
 {
     [SerializeField] GameObject[] lootPrefs;
+    UIcontroller uicontroller;
+    float totalLootValue;
+    void Start()
+    {
+        uicontroller = FindObjectOfType<UIcontroller>();
+    }
     public void GenerateLoot(Transform[] lootPos)
     {
         foreach(Transform lootPosition in lootPos)
@@ -14,10 +20,22 @@ public class LootGenerator : MonoBehaviour
             if (randomIndex2 == 1)
             {
                 GameObject loot = Instantiate(lootPrefs[randomIndex], lootPosition.position, Quaternion.identity);
+                totalLootValue += 200f;
                 Vector3 eulerAngles = loot.transform.eulerAngles;
                 eulerAngles.x = -90f; 
                 loot.transform.eulerAngles = eulerAngles;
             }                
+        }
+    }
+    public void CheckMoney(float money)
+    {
+        if (money >= totalLootValue)
+        {
+            uicontroller.ToggleNextLevel(true);
+        }
+        else
+        {
+            uicontroller.ToggleNextLevel(false);
         }
     }
 }

@@ -26,6 +26,17 @@ public class PlayerInventory : MonoBehaviour
         {
             autoCollect = !autoCollect;
         }
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+            if (Cursor.lockState == CursorLockMode.Locked)
+            {
+                Cursor.lockState = CursorLockMode.None;
+            }
+            else
+            {
+                Cursor.lockState = CursorLockMode.Locked;
+            }
+        }
     }
     void PickInRH(GameObject item)
     {
@@ -40,11 +51,17 @@ public class PlayerInventory : MonoBehaviour
     }
     void DropItem()
     {
-        GameObject dropping = Instantiate(holdingCurrently, rightHand.position - new Vector3(0, 0.55f, 0), Quaternion.identity);;
+        GameObject dropping = Instantiate(holdingCurrently, rightHand.position - new Vector3(0, 0.25f, 0), Quaternion.identity);
         dropping.GetComponent<BoxCollider>().enabled = false;
         dropping.GetComponent<Rigidbody>().useGravity = false;
         Destroy(holdingCurrently);
+        autoCollect = false;
         EnableDropped(dropping);
+        Invoke("ToggleAutoCollect", 0.1f);
+    }
+    void ToggleAutoCollect()
+    {
+        autoCollect  = !autoCollect;
     }
     void  OnCollisionEnter(Collision other)
     {
