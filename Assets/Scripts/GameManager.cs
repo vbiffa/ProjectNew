@@ -43,7 +43,31 @@ public class GameManager : MonoBehaviour
         }
         uIcontroller = FindObjectOfType<UIcontroller>();
     }
-    // Update is called once per frame
+    private void LoadSave(string saveString)
+    {
+        
+    }
+    private void GenerateMapFromSave(int mapSizeZS, int mapSizeXS, List<int> roomIndexVal, List<int> lootIndexVal)
+    {
+        Vector3 currentPos = new Vector3(0,0,0);
+        Vector3 moveX = new Vector3(roomSize,0,0);
+        Vector3 moveZ = new Vector3(0,0,roomSize);
+        lootGenerator = GetComponent<LootGenerator>();
+        for(int j=0; j<mapSizeZS; j++)
+        {
+            for(int i=0; i<mapSizeXS; i++)
+            {
+                int randomIndex = roomIndexVal[j*mapSizeXS + i];
+                GameObject room = Instantiate(rooms[randomIndex], currentPos, Quaternion.identity);
+                currentPos += moveX;
+                AllLootPos = room.GetComponent<RoomData>().LootXYZ;
+                lootGenerator.GenerateLootFromSave(AllLootPos, lootIndexVal);
+            }
+            currentPos += moveZ;
+            currentPos -= moveX * mapSizeX;
+        }
+        uIcontroller = FindObjectOfType<UIcontroller>();
+    }
     void Update()
     {
         
@@ -74,4 +98,5 @@ public class GameManager : MonoBehaviour
         GenerateMap();
         uIcontroller.ToggleNextLevel(false);
     }
-}
+    }
+

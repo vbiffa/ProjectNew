@@ -27,6 +27,22 @@ public class LootGenerator : MonoBehaviour
             }                
         }
     }
+    public void GenerateLootFromSave(Transform[] lootPos, List<int> saveLoot)
+    {
+        for (int i = 0; i < lootPos.Length; i+=2)
+        {
+            int randomIndex = saveLoot[i];
+            int randomIndex2 = saveLoot[i+1];
+            if (randomIndex2 == 1)
+            {
+                GameObject loot = Instantiate(lootPrefs[randomIndex], lootPos[i].position, Quaternion.identity);
+                totalLootValue += 200f;
+                Vector3 eulerAngles = loot.transform.eulerAngles;
+                eulerAngles.x = -90f; 
+                loot.transform.eulerAngles = eulerAngles;
+            }                
+        }
+    }
     public void CheckMoney(float money)
     {
         if (money >= totalLootValue)
