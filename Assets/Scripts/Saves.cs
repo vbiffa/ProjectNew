@@ -1,16 +1,18 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-public class RoomIndexVal : MonoBehaviour
+[System.Serializable]
+public class RoomIndexVal
 {
     public List<int> RoomIndexValL = new List<int>();
 }
-public class LootIndexVal : MonoBehaviour
+[System.Serializable]
+public class LootIndexVal
 {
     public List<int> LootIndexValL = new List<int>();
 }
-
-public class Saves : MonoBehaviour
+[System.Serializable]
+public class Saves
 {
     // Start is called before the first frame update
     public int Level { get; set; }
