@@ -44,10 +44,6 @@ public class GameManager : MonoBehaviour
         }
         uIcontroller = FindObjectOfType<UIcontroller>();
     }
-    private void LoadSave(string saveString)
-    {
-        
-    }
     private void GenerateMapFromSave(int mapSizeZS, int mapSizeXS, List<int> roomIndexVal, List<int> lootIndexVal)
     {
         Vector3 currentPos = new Vector3(0,0,0);
