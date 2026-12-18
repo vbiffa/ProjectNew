@@ -1,7 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+using Newtonsoft.Json;
+using System.IO;
 public class GameManager : MonoBehaviour
 {
     // Start is called before the first frame update
@@ -98,5 +99,47 @@ public class GameManager : MonoBehaviour
         GenerateMap();
         uIcontroller.ToggleNextLevel(false);
     }
+    private void Save(int level, int mapSizeX, int mapSizeZ, List<int> roomIndexValS, List<int> lootIndexValS)
+    {
+        Saves save = new()
+        {
+            Level = level,
+            MapSizeX = mapSizeX,
+            MapSizeZ = mapSizeZ,
+            roomIndexVal = new()
+            {
+                RoomIndexValL = roomIndexValS
+            }
+            ,
+            lootIndexVal = new()
+            {
+                LootIndexValL = lootIndexValS
+            }
+        };
+        string json = JsonConvert.SerializeObject(save);
+        string key = "Save.json";
+        string path = Path.Combine(Application.persistentDataPath, key);
+        using (StreamWriter writer = new(path))
+        {
+            writer.Write(json);
+        }
     }
+    private void Load()
+    {
+        // Название файла
+        string key = "Save.json";
+
+        // Путь к файлу
+        string path = Path.Combine(Application.persistentDataPath, key);
+
+        using (StreamReader reader = new(path))
+        {
+            string json = reader.ReadToEnd();
+
+            // Десериализация с указанием конкретного типа
+            Saves save = JsonConvert.DeserializeObject<Saves>(json);
+            GenerateMapFromSave(save.MapSizeZ, save.MapSizeX, save.roomIndexVal.RoomIndexValL, save.lootIndexVal.LootIndexValL);
+        }
+    }
+}
 
